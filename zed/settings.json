@@ -11,7 +11,6 @@
   "cli_default_open_behavior": "new_window",
   "icon_theme": "Zed (Default)",
   "use_podman": true,
-
   "proxy": "socks5h://127.0.0.1:10808",
   "edit_predictions": {
     "mode": "subtle",
@@ -22,6 +21,10 @@
   "ssh_connections": [],
   "restore_on_startup": "launchpad",
   "format_on_save": "off",
+  "buffer_font_features": {
+    "calt": false,
+    "liga": false,
+  },
   "project_panel": {
     "starts_open": true,
     "auto_reveal_entries": true,
@@ -45,16 +48,21 @@
         "pkg.go.dev",
         "raw.githubusercontent.com",
         "github.com",
-        "html.duckduckgo.com"
-      ]
+        "html.duckduckgo.com",
+        "download.eclipse.org",
+        "go.dev",
+      ],
     },
     "threads_sidebar": {
-      "position": "right"
+      "position": "right",
     },
     "tool_permissions": {
       "tools": {
-        "fetch": {
+        "move_path": {
           "default": "allow"
+        },
+        "fetch": {
+          "default": "allow",
         },
         "terminal": {
           "default": "allow",
@@ -136,15 +144,16 @@
       },
     },
     "inline_assistant_model": {
-      "provider": "openrouter",
-      "model": "z-ai/glm-5.3-flash",
-      "enable_thinking": false,
+      "provider": "RouterAI",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "enable_thinking": true,
     },
     "dock": "right",
-    "default_profile": "ask",
+    "default_profile": "write",
     "default_model": {
+      "enable_thinking": false,
       "provider": "RouterAI",
-      "model": "deepseek/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
     },
     "favorite_models": [],
     "model_parameters": [],
@@ -155,7 +164,7 @@
         "api_url": "https://routerai.ru/api/v1",
         "available_models": [
           {
-            "name": "deepseek/deepseek-v4.1-flash",
+            "name": "deepseek/deepseek-v4.1-flash-1017",
             "max_tokens": 1000000,
             "max_output_tokens": 320000,
             "max_completion_tokens": 200000,
@@ -168,7 +177,20 @@
             },
           },
           {
-            "name": "xiaomi/mimo-v2.6-pro",
+            "name": "qwen/qwen4-max",
+            "max_tokens": 1000000,
+            "max_output_tokens": 320000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+            },
+          },
+          {
+            "name": "minimax/minimax-m4",
             "max_tokens": 1000000,
             "max_output_tokens": 320000,
             "max_completion_tokens": 200000,
@@ -222,15 +244,15 @@
         "settings": {
           "java": {
             "symbols": {
-              "includeSourceMethodDeclarations": true
-            }
-          }
-        }
+              "includeSourceMethodDeclarations": true,
+            },
+          },
+        },
       },
       "settings": {
         "max_memory": "3G",
-        "java_home": "/var/home/nvs/.local/share/mise/installs/java/temurin-25.0.4+101.0.LTS"
-      }
+        "java_home": "/var/home/nvs/.local/share/mise/installs/java/temurin-25.0.4+101.0.LTS",
+      },
     },
     "yaml-language-server": {
       "settings": {

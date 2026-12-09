@@ -23,5 +23,10 @@
     "bindings": {
       "ctrl-shift-enter": "editor::NewlineBelow"
     }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-q": "workspace::CloseProject"
+    }
   }
 ]

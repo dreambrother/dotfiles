@@ -4,6 +4,8 @@
 
 - **Thinking/Reasoning:** ONLY in English (internal monologue, analysis, planning)
 - **Responses to user:** ONLY in Russian
+- **Subagent tasks:** prompts for subagents (and follow-ups to them) MUST be
+  written in English
 
 ## Environment & Running Commands (MANDATORY)
 

@@ -34,6 +34,64 @@ export default Plugin.define({
       return !session?.parentID
     }
 
+    // A root success while a direct subagent runs is not the end of the work:
+    // the report wakes the session again. Mirrors the built-in notifications
+    // plugin (`opencode.notifications`).
+    const hasRunningChild = (sessionID) =>
+      context.data.session
+        .family(sessionID)
+        .some(
+          (child) =>
+            child !== sessionID &&
+            context.data.session.get(child)?.parentID === sessionID &&
+            context.data.session.status(child) === "running",
+        )
+
+    // A running shell of the session wakes it when it finishes (synthetic
+    // `<shell ... state="completed">`), so the work is not done yet. The
+    // built-in plugin ignores shells to keep dev-server sessions notifying;
+    // here a background command counts as work in progress.
+    const hasRunningShell = (sessionID) => {
+      const shells = context.data.shell
+      if (!shells) return false
+      const list = shells.listBySession ? shells.listBySession(sessionID) : shells.list()
+      return list.some((shell) => shell.status === "running" && shell.metadata?.sessionID === sessionID)
+    }
+
+    // The report of a finished subagent is delivered right after the root
+    // execution settles, so a short delay lets the session show whether it is
+    // really done or was just woken again.
+    const doneTimers = new Map()
+    const cancelDone = (sessionID) => {
+      const timer = doneTimers.get(sessionID)
+      if (timer === undefined) return
+      clearTimeout(timer)
+      doneTimers.delete(sessionID)
+    }
+    const scheduleDone = (sessionID) => {
+      cancelDone(sessionID)
+      doneTimers.set(
+        sessionID,
+        setTimeout(() => {
+          doneTimers.delete(sessionID)
+          void sessionDone(sessionID)
+        }, 2000),
+      )
+    }
+    const sessionDone = async (sessionID) => {
+      let session = context.data.session.get(sessionID)
+      if (!session) {
+        await context.data.session.sync(sessionID).catch(() => {})
+        session = context.data.session.get(sessionID)
+      }
+      // Unknown session or a subagent: never report a subagent as a finished session.
+      if (!session || session.parentID) return
+      if (context.data.session.status(sessionID) === "running") return
+      if (hasRunningChild(sessionID)) return
+      if (hasRunningShell(sessionID)) return
+      send(() => notify(daemon, "OpenCode — ответ готов", "Ассистент завершил работу", 5000))
+    }
+
     const stops = [
       context.data.on("permission.asked", (event) => {
         const p = event?.data ?? {}
@@ -71,11 +129,14 @@ export default Plugin.define({
         })
       }),
 
+      context.data.on("session.execution.started", (event) => {
+        cancelDone(event?.data?.sessionID)
+      }),
+
       context.data.on("session.execution.succeeded", (event) => {
         const sessionID = event?.data?.sessionID
         if (!isRoot(sessionID)) return
-        if (debounce(`idle:${sessionID}`)) return
-        send(() => notify(daemon, "OpenCode — ответ готов", "Ассистент завершил работу", 5000))
+        scheduleDone(sessionID)
       }),
 
       context.data.on("session.execution.failed", (event) => {
@@ -94,6 +155,8 @@ export default Plugin.define({
     ]
 
     return () => {
+      for (const timer of doneTimers.values()) clearTimeout(timer)
+      doneTimers.clear()
       for (const stop of stops) {
         try {
           stop()

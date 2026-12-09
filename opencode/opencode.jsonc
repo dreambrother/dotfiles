@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "{env:OC_MODEL}",
+  "model": "litellm/cliproxy-gpt-6.2-sol",
   "websearch": {
     "provider": "tinyfish",
   },
@@ -21,42 +21,11 @@
             "tools": true,
             "input": ["text", "image"],
             "output": ["text"],
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "xiaomi/mimo-v2.6-pro": {
-          "name": "MiMo V2.6 Pro",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "xiaomi/mimo-v2.6-flash": {
-          "name": "MiMo V2.6 Flash",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "z-ai/glm-5.3": {
-          "name": "GLM-5.3",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "high", "max"],
+            },
           },
           "limit": {
             "context": 1000000,
@@ -75,12 +44,142 @@
         "x-litellm-session-id": "{file:~/.config/secrets/litellm-session-id}",
       },
       "models": {
-        "or-deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
+        // OpenAI
+        "cliproxy-gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        "cliproxy-gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        "cliproxy-gpt-6.2-terra": {
+          "name": "GPT-6.2 Terra",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        // Caila
+        "caila/deepseek/deepseek-v4.1-flash-1017": {
+          "name": "Calia DeepSeek V4.1 Flash 1017",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "high", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        "caila/z-ai/glm-5.3": {
+          "name": "Calia GLM-5.3",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "high", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        "caila/minimax/minimax-m4": {
+          "name": "Minimax M4",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        "caila/qwen/qwen4-max": {
+          "name": "Caila Qwen4 Max",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "high", "xhigh"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
+        // OpenRouter
+        "or-deepseek-v4.1-flash-1017": {
+          "name": "DeepSeek V4.1 Flash 1017",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "high", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
           },
         },
         "or-glm-5.3": {
@@ -89,30 +188,31 @@
             "tools": true,
             "input": ["text", "image"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "high", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
           },
         },
-        "or-glm-5.3-flash": {
-          "name": "GLM-5.3 Flash",
+        "or-qwen4-max": {
+          "name": "Qwen4 Max",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "high", "xhigh"],
+            },
           },
-        },
-        "or-mimo-v2.5": {
-          "name": "MiMo V2.5",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-          },
-        },
-        "grok-4.7": {
-          "name": "Grok 4.7",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
           },
         },
       },
@@ -139,30 +239,23 @@
     },
   },
   "agents": {
-    "title": {
-      "model": "{env:OC_TITLE_MODEL}",
-    },
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",
-      "model": "{env:OC_REVIEW_MODEL}",
+      "model": "litellm/cliproxy-gpt-6.2-astra",
       "system": "You are a code reviewer. Focus on security, performance, and maintainability.",
       "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
     },
     "coder": {
       "description": "Handles coding tasks: implementation, fixes, and code changes",
       "mode": "subagent",
-      "model": "{env:OC_CODER_MODEL}",
+      "model": "litellm/cliproxy-gpt-6.2-sol",
       "system": "You are a focused coding agent. Given a task, implement it directly: locate relevant code, make edits, and verify. Follow the codebase conventions and existing patterns.",
-    },
-    "explore": {
-      "mode": "subagent",
-      "model": "{env:OC_EXPLORE_MODEL}",
     },
     "vision": {
       "description": "Views and analyzes images (screenshots, photos, diagrams). Use ONLY when the current model has no vision support and you need to see a picture, describe its content, extract text, or answer questions about a visual.",
       "mode": "subagent",
-      "model": "{env:OC_VISION_MODEL}",
+      "model": "litellm/cliproxy-gpt-6.1-terra",
       "system": "{file:~/dotfiles/opencode/vision-prompt.txt}",
       "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
     },

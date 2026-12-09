@@ -1,1 +1,4 @@
 .deprecated/
+
+# Local env files (keys, model profiles). Templates use *.example.
+*.env

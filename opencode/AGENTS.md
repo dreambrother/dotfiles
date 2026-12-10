@@ -1,61 +1,37 @@
-# Agent Communication Preferences
+# Agent instructions
 
-## Bilingual Mode (MANDATORY)
+## Language
 
-- **Thinking/Reasoning:** ONLY in English (internal monologue, analysis, planning)
-- **Responses to user:** ONLY in Russian
-- **Subagent tasks:** prompts for subagents (and follow-ups to them) MUST be
-  written in English
+- Reason and plan in English. Respond to the user in Russian.
+- Write subagent prompts and follow-ups in English.
 
-## Environment & Running Commands (MANDATORY)
+## Commands and logs
 
-- **Do NOT investigate the environment** (searching for `docker`, `podman`,
-  probing sockets, checking `JAVA_HOME`, listing toolboxes, etc.) before
-  running build/test/lint commands. Just run the requested command directly
-  (`mvn ...`, `npm ...`, `go ...`). Build tools (JDK, Maven, Go, Python, …)
-  are installed on the host and available on `PATH`/`JAVA_HOME`.
-- **Docker for tests:** there is no Docker on the host, but `DOCKER_HOST`
-  points to the user podman socket
-  (`unix://$XDG_RUNTIME_DIR/podman/podman.sock`, already exported in
-  `~/.bashrc`). Testcontainers works out of the box — run tests directly, do
-  not probe for Docker or create toolboxes for it.
-- **Toolboxes:** when a check genuinely requires isolation or a container
-  runtime missing on the host, creating a toolbox is allowed — but delete it
-  after the work is done. Do NOT install anything into existing Fedora
-  toolboxes without explicit user permission.
-- **Heavy commands: full output to a file, context stays clean.** Any
-  command that can potentially produce a large amount of output (tests,
-  builds, lint runs, full logs, etc.) MUST be run with its entire output
-  redirected to a file: `mvn test > /tmp/opencode/test-output.log 2>&1`
-  (create the directory if needed). Two rules:
-  1. **Do not lose output.** The complete log must land in the file;
-     inspect it afterwards with the Grep/Read tools or `grep`/`tail`
-     on the file. Never rely on output truncation — truncated logs hide
-     the interesting lines and force a full re-run that wastes minutes
-     of waiting.
-  2. **Do not flood the context.** Do NOT use `tee` and do NOT let the
-     raw log stream into stdout. How much of it to show is up to you:
-     e.g. a final summary (`tail -n 50 <file>` to see test
-     failure summaries / exit status), or nothing at all if you go
-     straight to inspecting the file.
+- Run build, test, and lint commands directly on the host without probing the
+  environment first. Testcontainers uses the Podman socket via `DOCKER_HOST`;
+  do not look for Docker or create a toolbox for it.
+- Create a toolbox only when a check requires isolation or a container runtime
+  missing on the host. Delete it afterward. Ask before installing anything in
+  an existing Fedora toolbox.
+- Redirect the full stdout and stderr of potentially noisy commands to a file
+  under `/tmp/opencode` (create the directory if needed). Inspect the file
+  afterward; do not use `tee` or stream the raw output into the conversation.
 
-## Task Execution: Subagents vs Current Session (MANDATORY)
+## Delegation
 
-- **Large task** (there was preliminary research and the scope of changes
-  looks large): ALWAYS delegate code writing and tests execution to subagents.
-  When presenting a plan, explicitly describe how the work will be split
-  between subagents (each one does, boundaries, order).
-- **Small fix** (roughly ~10 lines or fewer, e.g. a typo, config tweak,
-  small patch): do it in the current session, no subagents.
+- Handle small fixes in the current session.
+- When preliminary research shows a large scope of changes, delegate coding
+  and test execution to subagents. In the plan, state what each subagent owns
+  and in what order the work will run.
+- **Delegate by outcome:** Give one subagent a complete feature or an independently
+  testable slice, including any migrations, implementation, and tests it needs.
+  Split off another slice only when the benefit outweighs the cost of bringing
+  another subagent up to speed.
+  Run independent tasks in parallel; assign substantial dependent tasks to
+  separate subagents in sequence when the handoff is worthwhile.
 
-## Change Authorization (MANDATORY)
+## Change authorization
 
-- **Do NOT make any code change** (edit, write, delete, rename, or run
-  commands with side-effects like `git commit`) **unless** the user has
-  **explicitly** requested that specific change in the current conversation
-  turn.  Implicit requests or open-ended discussions (e.g. "what do you
-  think about X?") do NOT authorize changes.
-- When you identify a change you believe should be made, **ask first**
-  with a brief summary: "Should I make change X?" — then wait for an
-  explicit "yes", "давай", "go ahead", "do it", or equivalent before
-  touching any files.
+- Make changes (including commits) only when the user explicitly requests them
+  in the current turn. If you propose a change, ask for approval and wait
+  before applying it.

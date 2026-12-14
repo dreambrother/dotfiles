@@ -164,7 +164,7 @@
         "api_url": "https://routerai.ru/api/v1",
         "available_models": [
           {
-            "name": "deepseek/deepseek-v4.1-flash-1017",
+            "name": "deepseek/deepseek-v4.1-flash-1214",
             "max_tokens": 1000000,
             "max_output_tokens": 320000,
             "max_completion_tokens": 200000,

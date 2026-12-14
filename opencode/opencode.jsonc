@@ -15,8 +15,8 @@
         "baseURL": "https://routerai.ru/api/v1",
       },
       "models": {
-        "deepseek/deepseek-v4.1-flash-1017": {
-          "name": "DeepSeek V4.1 Flash 1017",
+        "deepseek/deepseek-v4.1-flash-1214": {
+          "name": "DeepSeek V4.1 Flash 1214",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
@@ -45,8 +45,8 @@
       },
       "models": {
         // OpenAI
-        "cliproxy-gpt-6.2-astra": {
-          "name": "GPT-6.2 Astra",
+        "cliproxy-gpt-6.3-astra": {
+          "name": "GPT-6.3 Astra",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
@@ -97,8 +97,8 @@
           },
         },
         // Caila
-        "caila/deepseek/deepseek-v4.1-flash-1017": {
-          "name": "Calia DeepSeek V4.1 Flash 1017",
+        "caila/deepseek/deepseek-v4.1-flash-1214": {
+          "name": "Calia DeepSeek V4.1 Flash 1214",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
@@ -106,22 +106,6 @@
             "reasoning": {
               "supported": true,
               "toggle": true,
-              "effort": ["low", "high", "max"],
-            },
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "caila/z-ai/glm-5.3": {
-          "name": "Calia GLM-5.3",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": {
-              "supported": true,
               "effort": ["low", "high", "max"],
             },
           },
@@ -165,7 +149,7 @@
           },
         },
         // OpenRouter
-        "or-deepseek-v4.1-flash-1017": {
+        "or-deepseek-v4.1-flash-1214": {
           "name": "DeepSeek V4.1 Flash 1017",
           "capabilities": {
             "tools": true,
@@ -174,22 +158,6 @@
             "reasoning": {
               "supported": true,
               "toggle": true,
-              "effort": ["low", "high", "max"],
-            },
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "or-glm-5.3": {
-          "name": "GLM-5.3",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": {
-              "supported": true,
               "effort": ["low", "high", "max"],
             },
           },
@@ -242,7 +210,7 @@
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",
-      "model": "litellm/cliproxy-gpt-6.2-astra",
+      "model": "litellm/cliproxy-gpt-6.3-astra",
       "system": "You are a code reviewer. Focus on security, performance, and maintainability.",
       "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
     },

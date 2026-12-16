@@ -151,9 +151,10 @@
     "dock": "right",
     "default_profile": "write",
     "default_model": {
-      "enable_thinking": false,
-      "provider": "RouterAI",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "effort": "max",
+      "enable_thinking": true,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
     },
     "favorite_models": [],
     "model_parameters": [],

@@ -4,7 +4,7 @@ module.exports = Plugin.define({
   setup(ctx) {
     ctx.add(Command, () => ({
       id: "cwd",
-      title: "Сменить рабочую папку сеанса",
+      title: "Change session working directory",
       description: "Change the session’s working directory: <path> (absolute, relative, or ~/…)",
       section: "session",
       slash: { name: "cwd", arguments: true },
@@ -16,7 +16,7 @@ module.exports = Plugin.define({
 
         const directory = input?.trim()
         if (!directory) {
-          ctx.toast.show({ title: "Использование: /cwd <путь>" })
+          ctx.toast.show({ title: "Usage: /cwd <path>" })
           return
         }
 
@@ -24,7 +24,7 @@ module.exports = Plugin.define({
           await session.server.client.session.move({ sessionID: session.id, directory })
         } catch (error) {
           ctx.toast.show({
-            title: "Не удалось сменить рабочую папку",
+            title: "Failed to change working directory",
             description: error instanceof Error ? error.message : String(error),
             variant: "error",
           })

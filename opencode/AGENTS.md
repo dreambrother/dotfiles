@@ -22,6 +22,9 @@
 ## Delegation
 
 - Handle small fixes in the current session.
+- After implementing a non-trivial change, have a review subagent review the
+  final diff. Wait for the review and address its findings before reporting the
+  task complete.
 - When preliminary research shows a large scope of changes, delegate coding
   and test execution to subagents. In the plan, state what each subagent owns
   and in what order the work will run.

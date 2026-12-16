@@ -13,6 +13,8 @@
 - Create a toolbox only when a check requires isolation or a container runtime
   missing on the host. Delete it afterward. Ask before installing anything in
   an existing Fedora toolbox.
+- Run `kubectl` with `toolbox run -c dev-utils -- kubectl <args>` using the
+  existing `dev-utils` toolbox. This works without the interactive `.bashrc` alias.
 - Redirect the full stdout and stderr of potentially noisy commands to a file
   under `/tmp/opencode` (create the directory if needed). Inspect the file
   afterward; do not use `tee` or stream the raw output into the conversation.

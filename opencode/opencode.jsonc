@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "plugins": ["./plugins/desktop-cwd"],
   "model": "litellm/cliproxy-gpt-6.2-sol",
   "websearch": {
     "provider": "tinyfish",
@@ -96,9 +97,26 @@
             "output": 100000,
           },
         },
+        "cliproxy-gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 100000,
+          },
+        },
         // Caila
-        "caila/deepseek/deepseek-v4.1-flash-1214": {
-          "name": "Calia DeepSeek V4.1 Flash 1214",
+        "caila/deepseek-v4.1-flash-1214": {
+          "name": "Caila DeepSeek V4.1 Flash 1214",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
@@ -148,41 +166,6 @@
             "output": 100000,
           },
         },
-        // OpenRouter
-        "or-deepseek-v4.1-flash-1214": {
-          "name": "DeepSeek V4.1 Flash 1017",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": {
-              "supported": true,
-              "toggle": true,
-              "effort": ["low", "high", "max"],
-            },
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
-        "or-qwen4-max": {
-          "name": "Qwen4 Max",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": {
-              "supported": true,
-              "toggle": true,
-              "effort": ["low", "high", "xhigh"],
-            },
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 100000,
-          },
-        },
       },
     },
   },
@@ -191,6 +174,9 @@
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
+        "timeout": {
+          "execution": 15000,
+        },
       },
       "chrome-devtools": {
         "type": "local",
@@ -207,6 +193,9 @@
     },
   },
   "agents": {
+    "title": {
+      "model": "litellm/cliproxy-gpt-6-luna",
+    },
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",

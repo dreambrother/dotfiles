@@ -133,7 +133,7 @@
           },
         },
         "caila/minimax/minimax-m4": {
-          "name": "Minimax M4",
+          "name": "Caila Minimax M4",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],

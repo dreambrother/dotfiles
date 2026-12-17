@@ -32,7 +32,6 @@ command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
 alias edit="flatpak run org.gnome.TextEditor"
 alias edit-fzf='edit $(fzf)'
 alias nano-fzf='nano $(fzf)'
-alias chrome-testing='toolbox run -c dev-utils chrome'
 
 git-up() {
     git checkout master

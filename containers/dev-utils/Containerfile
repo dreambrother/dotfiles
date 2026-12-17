@@ -1,20 +1,5 @@
 FROM localhost/nvs-toolbx:latest
 
-# basic ui layer
-RUN dnf install -y libXcomposite libXdamage libXfixes libXrandr libXtst alsa-lib atk at-spi2-atk at-spi2-core dbus-libs libxkbcommon expat libX11 libXext fontconfig gtk3 cairo pango nspr nss libglvnd-glx mesa-libGL mesa-libEGL libglvnd-opengl \
-    --exclude=openh264 \
-    && dnf clean all
-
-# chrome devtools
-RUN dnf install -y cups-libs mesa-libgbm libdrm npm \
-    && dnf clean all \
-    && mkdir -p /opt/dev \
-    && npx -y @puppeteer/browsers install chrome@stable --path /opt/dev \
-    && ln -s /opt/dev/chrome/linux-*/chrome-linux64/chrome /usr/local/bin/chrome \
-    && ln -s /opt/dev/chrome/linux-*/chrome-linux64/chrome /usr/bin/google-chrome-stable \
-    && mkdir -p /opt/google/chrome \
-    && ln -s /opt/dev/chrome/linux-*/chrome-linux64/chrome /opt/google/chrome/chrome
-
 # utils
 RUN dnf install -y kubectl \
     && dnf clean all

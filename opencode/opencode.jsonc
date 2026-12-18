@@ -1,6 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["./plugins/desktop-cwd"],
   "model": "litellm/cliproxy-gpt-6.2-sol",
   "websearch": {
     "provider": "tinyfish",

@@ -38,6 +38,7 @@
   },
   "agent": {
     "sandbox_permissions": {
+      "allow_unsandboxed": true,
       "network_hosts": [
         "zed.dev",
         "api.github.com",
@@ -58,6 +59,9 @@
     },
     "tool_permissions": {
       "tools": {
+        "write_file": {
+          "default": "allow"
+        },
         "move_path": {
           "default": "allow"
         },

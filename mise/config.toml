@@ -14,6 +14,7 @@ shfmt = "latest"
 poetry = "latest"
 pipx = "latest"
 "conda:gcc_impl_linux-64" = "latest"
+odin = "latest"
 
 [env]
 GOPATH = "{{env.HOME}}/.local/go"

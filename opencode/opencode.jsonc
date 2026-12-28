@@ -79,8 +79,8 @@
             "output": 100000,
           },
         },
-        "cliproxy-gpt-6.2-terra": {
-          "name": "GPT-6.2 Terra",
+        "cliproxy-gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra",
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
@@ -175,15 +175,15 @@
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",
-      "model": "litellm/cliproxy-gpt-6.3-astra",
-      "system": "You are a code reviewer. Focus on security, performance, and maintainability.",
+      "model": "litellm/cliproxy-gpt-6.3-astra#max",
+      "system": "You are a code reviewer. Focus on security, performance, and maintainability. Flag unnecessary complexity and suggest simpler solutions that preserve required behavior. Raise edge cases only when they’re reachable in supported use and have meaningful consequences.",
       "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
     },
     "coder": {
       "description": "Handles coding tasks: implementation, fixes, and code changes",
       "mode": "subagent",
-      "model": "litellm/cliproxy-gpt-6.2-sol",
-      "system": "You are a focused coding agent. Given a task, implement it directly: locate relevant code, make edits, and verify. Follow the codebase conventions and existing patterns.",
+      "model": "litellm/cliproxy-gpt-6.2-sol#high",
+      "system": "You are a focused coding agent. Given a task, implement it directly: locate relevant code, make edits, and verify. Follow the codebase conventions and existing patterns. Prefer the simplest solution that preserves required behavior. Only add safeguards or tests for edge cases that are reachable in supported use and have meaningful consequences.",
     },
     "vision": {
       "description": "Views and analyzes images (screenshots, photos, diagrams). Use ONLY when the current model has no vision support and you need to see a picture, describe its content, extract text, or answer questions about a visual.",

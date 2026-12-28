@@ -15,3 +15,4 @@ extendsyntax yaml formatter prettier --write
 
 include ~/.nano.d/Containerfile.nanorc
 include ~/.nano.d/jsonc.nanorc
+include ~/.nano.d/odin.nanorc

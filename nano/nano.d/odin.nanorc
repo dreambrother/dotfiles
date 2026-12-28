@@ -1,0 +1,43 @@
+## Syntax highlighting for Odin.
+## Основано на стиле стандартных /usr/share/nano/go.nanorc и rust.nanorc.
+
+syntax odin "\.odin$"
+comment "//"
+magic "odin"
+
+# Declarations.
+color brightcyan "\<(package|import|foreign|proc|struct|union|bit_set|bit_field|map|matrix|dynamic|distinct|enum|opaque|using|when|where|context|asm|cast|auto_cast|transmute|typeid)\>"
+
+# Control flow.
+color brightyellow "\<(break|case|continue|defer|else|fallthrough|for|if|in|not_in|or_else|or_return|return|switch)\>"
+
+# Builtin types.
+color green "\<(bool|byte|b8|b16|b32|b64|u8|u16|u32|u64|u128|uint|uintptr|i8|i16|i32|i64|i128|int|f16|f16be|f16le|f32|f32be|f32le|f64|f64be|f64le|complex32|complex64|complex128|quaternion64|quaternion128|quaternion256|rawptr|string|cstring|rune|any)\>"
+
+# Builtin procedures.
+color blue "\<(append|cap|clear|clone|copy|delete|free|len|make|max|min|new|reserve|resize|assert|panic|print|println|printf|sprintf|abs|sign|clamp|floor|ceil|round|trunc|sqrt|sin|cos|tan|pow|exp|log|sizeof|align_of|offset_of|type_of|type_info_of|raw_data)\>"
+
+# Literals.
+color red "\<(true|false|nil|undefined)\>"
+color red "\<(0[xX][[:xdigit:]_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*(\.[0-9_]+)?([eE][+-]?[0-9_]+)?)\>"
+color red "\B\.[0-9][0-9_]*([eE][+-]?[0-9_]+)?"
+
+# Strings, characters and escapes.
+color brightwhite ""([^"]|(\\"))*""
+color brightwhite "'([^']|(\\'))*'"
+color brightwhite start="`" end="`"
+color brightyellow "\\([nrtbfav\\'"0]|x[[:xdigit:]]{2}|u[[:xdigit:]]{4}|U[[:xdigit:]]{8})"
+
+# Directives and attributes.
+color brightcyan "#[[:alpha:]_][[:alnum:]_]*"
+color magenta "@(\([^)]*\)|[[:alpha:]_][[:alnum:]_]*)"
+
+# Operators.
+color brightmagenta "(::|:=)"
+
+# Comments.
+color brightblue "//.*"
+color brightblue start="/\*" end="\*/"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
